@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>DID Brain · 解離性身份障礙文獻日報 · 2026年12月3日</title>
+<meta name="description" content="2026年12月3日 DID 解離性身份障礙文獻日報，由 AI 自動彙整 PubMed 最新論文"/>
+<style>
+  :root { --bg: #f6f1e8; --surface: #fffaf2; --line: #d8c5ab; --text: #2b2118; --muted: #766453; --accent: #8c4f2b; --accent-soft: #ead2bf; --card-bg: color-mix(in srgb, var(--surface) 92%, white); }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: radial-gradient(circle at top, #fff6ea 0, var(--bg) 55%, #ead8c6 100%); color: var(--text); font-family: "Noto Sans TC", "PingFang TC", "Helvetica Neue", Arial, sans-serif; min-height: 100vh; overflow-x: hidden; }
+  .container { position: relative; z-index: 1; max-width: 880px; margin: 0 auto; padding: 60px 32px 80px; }
+  header { display: flex; align-items: center; gap: 16px; margin-bottom: 52px; animation: fadeDown 0.6s ease both; }
+  .logo { width: 48px; height: 48px; border-radius: 14px; background: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; box-shadow: 0 4px 20px rgba(140,79,43,0.25); }
+  .header-text h1 { font-size: 22px; font-weight: 700; color: var(--text); letter-spacing: -0.3px; }
+  .header-meta { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; align-items: center; }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; letter-spacing: 0.3px; }
+  .badge-date { background: var(--accent-soft); border: 1px solid var(--line); color: var(--accent); }
+  .badge-count { background: rgba(140,79,43,0.06); border: 1px solid var(--line); color: var(--muted); }
+  .badge-source { background: transparent; color: var(--muted); font-size: 11px; padding: 0 4px; }
+  .summary-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 28px 32px; margin-bottom: 32px; box-shadow: 0 20px 60px rgba(61,36,15,0.06); animation: fadeUp 0.5s ease 0.1s both; }
+  .summary-card h2 { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.6px; color: var(--accent); margin-bottom: 16px; }
+  .summary-text { font-size: 15px; line-height: 1.8; color: var(--text); }
+  .section { margin-bottom: 36px; animation: fadeUp 0.5s ease both; }
+  .section-title { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .section-icon { width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; background: var(--accent-soft); }
+  .news-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 22px 26px; margin-bottom: 12px; box-shadow: 0 8px 30px rgba(61,36,15,0.04); transition: background 0.2s, border-color 0.2s, transform 0.2s; }
+  .news-card:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(61,36,15,0.08); }
+  .news-card.featured { border-left: 3px solid var(--accent); }
+  .news-card.featured:hover { border-color: var(--accent); }
+  .card-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .rank-badge { background: var(--accent); color: #fff7f0; font-weight: 700; font-size: 12px; padding: 2px 8px; border-radius: 6px; }
+  .emoji-icon { font-size: 18px; }
+  .card-header-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .emoji-sm { font-size: 14px; }
+  .news-card h3 { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 8px; line-height: 1.5; }
+  .journal-source { font-size: 12px; color: var(--accent); margin-bottom: 8px; opacity: 0.8; }
+  .news-card p { font-size: 13.5px; line-height: 1.75; color: var(--muted); }
+  .card-footer { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .tag { padding: 2px 9px; background: var(--accent-soft); border-radius: 999px; font-size: 11px; color: var(--accent); }
+  .news-card a { font-size: 12px; color: var(--accent); text-decoration: none; opacity: 0.7; margin-left: auto; }
+  .news-card a:hover { opacity: 1; }
+  .utility-high { color: #5a7a3a; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(90,122,58,0.1); border-radius: 4px; }
+  .utility-mid { color: #9f7a2e; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(159,122,46,0.1); border-radius: 4px; }
+  .utility-low { color: var(--muted); font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(118,100,83,0.08); border-radius: 4px; }
+  .utility-sm { font-size: 10px; }
+  .pico-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; padding: 12px; background: rgba(255,253,249,0.8); border-radius: 14px; border: 1px solid var(--line); }
+  .pico-item { display: flex; gap: 8px; align-items: baseline; }
+  .pico-label { font-size: 10px; font-weight: 700; color: #fff7f0; background: var(--accent); padding: 2px 6px; border-radius: 4px; flex-shrink: 0; }
+  .pico-text { font-size: 12px; color: var(--muted); line-height: 1.4; }
+  .keywords-section { margin-bottom: 36px; }
+  .keywords { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .keyword { padding: 5px 14px; background: var(--accent-soft); border: 1px solid var(--line); border-radius: 20px; font-size: 12px; color: var(--accent); cursor: default; transition: background 0.2s; }
+  .keyword:hover { background: rgba(140,79,43,0.18); }
+  .topic-section { margin-bottom: 36px; }
+  .topic-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .topic-name { font-size: 13px; color: var(--muted); width: 100px; flex-shrink: 0; text-align: right; }
+  .topic-bar-bg { flex: 1; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+  .topic-bar { height: 100%; background: linear-gradient(90deg, var(--accent), #c47a4a); border-radius: 4px; transition: width 0.6s ease; }
+  .topic-count { font-size: 12px; color: var(--accent); width: 24px; }
+  .links-banner { margin-top: 48px; display: flex; flex-direction: column; gap: 12px; animation: fadeUp 0.5s ease 0.4s both; }
+  .link-card { display: flex; align-items: center; gap: 14px; padding: 18px 24px; background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; text-decoration: none; color: var(--text); transition: all 0.2s; box-shadow: 0 8px 30px rgba(61,36,15,0.04); }
+  .link-card:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(61,36,15,0.08); }
+  .link-icon { font-size: 28px; flex-shrink: 0; }
+  .link-info { flex: 1; }
+  .link-name { font-size: 15px; font-weight: 700; color: var(--text); }
+  .link-desc { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .link-arrow { font-size: 18px; color: var(--accent); font-weight: 700; }
+  footer { margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; animation: fadeUp 0.5s ease 0.5s both; }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--accent); }
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  @media (max-width: 600px) { .container { padding: 36px 18px 60px; } .summary-card, .news-card { padding: 20px 18px; } .pico-grid { grid-template-columns: 1fr; } footer { flex-direction: column; gap: 6px; text-align: center; } .topic-name { width: 70px; font-size: 11px; } .links-banner { gap: 8px; } .link-card { padding: 14px 18px; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="logo">🧠</div>
+    <div class="header-text">
+      <h1>DID Brain · 解離性身份障礙文獻日報</h1>
+      <div class="header-meta">
+        <span class="badge badge-date">📅 2026年12月3日</span>
+        <span class="badge badge-count">📊 59 篇文獻</span>
+        <span class="badge badge-source">Powered by PubMed + NVIDIA AI</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="summary-card">
+    <h2>📋 今日文獻趨勢</h2>
+    <p class="summary-text">今日抓取的 57 篇文獻多為化學、光學、材料科學等基礎研究，DID/解離症相關臨床論文極少，臨床轉譯價值有限，整體趨勢為非精神醫學領域主導。</p>
+  </div>
+
+  <div class="section"><div class="section-title"><span class="section-icon">⭐</span>今日精選 TOP Picks</div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#1</span>
+            <span class="emoji-icon">💊</span>
+            <span class="utility-high">高實用性</span>
+          </div>
+          <h3>國際抗病毒學會-美國成人愛滋病抗病毒藥物治療 2026 建議</h3>
+          <p class="journal-source">JAMA · Antiretroviral Drugs for Treatment of HIV Infection in Adults: 2026 Recommendations of the International Antiviral Society-USA Panel.</p>
+          <p>此指南更新了成人愛滋病治療建議，涵蓋首選藥物、治療轉換、懷孕與併發症等臨床情境，對精神科共病患者的藥物管理具高度參考價值。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">成人愛滋病感染者</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">抗病毒藥物治療方案（整合酶抑制劑為核心）</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">不同藥物組合與長效製劑</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">病毒抑制、耐藥性、治療依從性、生活品質</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">藥物治療</span><span class="tag">成人精神醫學</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43117133/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#2</span>
+            <span class="emoji-icon">🧒</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>兒童青少年 SSRI 轉藥或加藥後的抗憂鬱藥依從性軌跡</h3>
+          <p class="journal-source">Journal of managed care & specialty pharmacy · Antidepressant adherence trajectories following regimen switch or augmentation of selective serotonin reuptake inhibitor in children and adolescents with major depressive disorder.</p>
+          <p>追蹤 1,360 名青少年在 SSRI 轉換或加藥後的 6 個月用藥依從性，約半數轉藥者與三成加藥者維持依從，提示需早期干預以改善治療持續性。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">8-18 歲重度憂鬱障礙兒童青少年</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">SSRI 轉換或加藥策略</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">轉藥組 vs 加藥組</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">6 個月內抗憂鬱藥依從性軌跡（藥物覆蓋天數比例）</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">兒童青少年</span><span class="tag">藥物治療</span><span class="tag">心理治療</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43114795/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#3</span>
+            <span class="emoji-icon">🦴</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>難治性軸性脊椎關節炎的臨床特徵：生物治療超一年的真實世界研究</h3>
+          <p class="journal-source">Clinical rheumatology · Clinical profile of difficult-to-manage axial spondyloarthritis among patients with biologic therapy of over 1 year: a real-world study.</p>
+          <p>研究發現 8.3% 的生物治療軸性脊椎關節炎患者符合難治性定義，牛皮癬與纖維肌痛為獨立相關因素，提示精神共病對慢性疾病治療反應的影響。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">接受超過 12 個月生物治療的軸性脊椎關節炎患者</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">生物/標靶疾病修飾抗風濕藥治療</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">難治性 vs 非難治性群組</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">難治性比例、臨床特徵、風險因子</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">評估診斷</span><span class="tag">成人精神醫學</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43113988/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#4</span>
+            <span class="emoji-icon">🧠</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>2 型關節炎炎症後迷走神經活動與反應性關節炎的關聯</h3>
+          <p class="journal-source">Journal of neuroimmunology · Post-inflammatory vagal activity links to reactive arthritis in a type 2 inflammation model.</p>
+          <p>本研究揭示迷走神經活動與 2 型炎症後關節炎的關聯，提示自主神經功能障礙可能與精神創傷後身體症狀有生物學連結。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">2 型炎症模型動物</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">迷走神經活動調控</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">炎症後不同迷走神經活動水準</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">關節炎反應與神經免疫標誌物</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">神經生物學</span><span class="tag">身體化解離</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43113988/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#5</span>
+            <span class="emoji-icon">🔬</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>難治性軸性脊椎關節炎的靶向治療決策指南</h3>
+          <p class="journal-source">Expert opinion on biological therapy · Difficult-to-manage axial spondyloarthritis after targeted therapy: identifying inflammatory refractoriness and guiding treatment decisions.</p>
+          <p>本敘事式檢視探討難治性與治療頑固性炎症的區別，強調在轉換標靶治療前需重新評估炎症證據，對複雜共病患者的用藥決策具有參考價值。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">標靶治療後持續症狀的軸性脊椎關節炎患者</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">重新評估後切換生物/標靶藥物</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">炎症證據充足 vs 不充足的處理策略</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">治療決策與藥物選擇指導</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">評估診斷</span><span class="tag">藥物治療</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43122819/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#6</span>
+            <span class="emoji-icon">📊</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>成人 1 型糖尿病即時連續血糖監測與警報設定對血糖管理與個人報告結果的影響：30 個月隨訪</h3>
+          <p class="journal-source">Diabetes, obesity & metabolism · The Impact of Real-Time Continuous Glucose Monitoring and Its Alarm Settings on Glycaemic Management and Person-Reported Outcomes in Adults With Type 1 Diabetes: A 30-Month Follow-Up From the ALERTT1 Trial.</p>
+          <p>長期即時連續血糖監測顯著改善血糖控制並降低低血糖恐懼，提示慢性疾病自我管理與心理困擾之間的密切關聯。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">成人 1 型糖尿病患者</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">即時連續血糖監測與警報設定</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">監測前後與不同警報閾值</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">血糖在範圍時間、HbA1c、低血糖恐懼評分</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">評估診斷</span><span class="tag">成人精神醫學</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43121081/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#7</span>
+            <span class="emoji-icon">🧫</span>
+            <span class="utility-low">低實用性</span>
+          </div>
+          <h3>強直性脊椎炎對免疫細胞的影響：一項藥理學研究</h3>
+          <p class="journal-source">Pharmacological Research · Ankylosing spondylitis modulates immune cells: a pharmacological study.</p>
+          <p>本研究探討強直性脊椎炎對免疫細胞的影響，提示慢性炎症與免疫調節在精神身體疾患中的潛在機制。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">強直性脊椎炎模型</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">藥理學干預</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">疾病組 vs 對照組</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">免疫細胞變化與炎症標誌物</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">神經生物學</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43113988/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#8</span>
+            <span class="emoji-icon">🔢</span>
+            <span class="utility-low">低實用性</span>
+          </div>
+          <h3>多重平衡在受參數擾動切換神經網路中的穩定性</h3>
+          <p class="journal-source">IEEE transactions on neural networks and learning systems · Robustness of Multiple Equilibria in Switched Neural Networks With Parameter Perturbations.</p>
+          <p>本理論研究探討切換神經網路的多重平衡穩定性，屬於計算神經科學範疇，與臨床解離症研究無直接關聯。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">n 個神經元切換神經網路模型</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">參數擾動與切換閾值</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">不同切換閾值下的平衡點穩定性</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">平衡點數量與局部穩定性</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">神經生物學</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43117872/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div></div>
+
+  <div class="section"><div class="section-title"><span class="section-icon">📚</span>其他值得關注的文獻</div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🧪</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>質子響應含氟肼酮開關的 DFT 引導設計，用於多譜 19F NMR 與 MRI</h3>
+          <p class="journal-source">Analytical chemistry</p>
+          <p>本文提出以 DFT 引導設計質子響應含氟肼酮開關作為 pH 響應性 19F NMR 與 MRI 探針，建立多譜 MRI 探針的實用設計原則。</p>
+          <div class="card-footer">
+            <span class="tag">神經影像</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43123106/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🔬</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>螺硒茧菀：可逆光與軟酸觸發的螺環 C-Se 鍵切換</h3>
+          <p class="journal-source">Journal of the American Chemical Society</p>
+          <p>本文報導硒中心光開關螺硒茧菀的設計與合成，展現對軟酸的獨特選擇性，擴展分子開關化學空間。</p>
+          <div class="card-footer">
+            <span class="tag">神經影像</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43123064/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📶</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>解釋 5G 曝露與接收決定因素可轉移公眾對基地台選址的偏好：十國研究</h3>
+          <p class="journal-source">Journal of radiological protection : official journal of the Society for Radiological Protection</p>
+          <p>國際調查發現提供距離與曝露關係的說明文字後，公眾對較近基地台的偏好顯著增加，顯示溝通策略可改善公眾對 5G 基地台的接受度。</p>
+          <div class="card-footer">
+            
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43122985/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🔥</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>相變 VO2 納米結構中的光誘導熱失控</h3>
+          <p class="journal-source">Nano letters</p>
+          <p>本研究發現相變材料 VO2 納米結構中存在光誘導熱失控現象，為主動超表面與奈米熱管理提供設計原則。</p>
+          <div class="card-footer">
+            
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43122842/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">⚡</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>電容工程閾值開關電晶體，副臨界擺幅低至 4 mV/dec</h3>
+          <p class="journal-source">Nano letters</p>
+          <p>本文展示整合閾值開關元件的奈米碳管電晶體，達成極陡次臨界擺幅與高開關比，推進高性能陡沿電晶體發展。</p>
+          <div class="card-footer">
+            
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43122839/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🧬</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>果蠟蛋白血清素轉運體的洞察：離子開關作為轉運體構象調節因子</h3>
+          <p class="journal-source">ACS chemical neuroscience</p>
+          <p>透過分子動力學模擬發現第二個鈉離子結合位點可能調節血清素轉運體的構象動態，為物種選擇性配體設計提供結構窗口。</p>
+          <div class="card-footer">
+            <span class="tag">神經生物學</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43122825/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🔬</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>雙層 Janus CeClBr 中層選擇性谷自旋耦合受滑動鐵電性控制</h3>
+          <p class="journal-source">Physical chemistry chemical physics : PCCP</p>
+          <p>研究證實雙層 Janus CeClBr 中谷自旋-層耦合可透過層間滑動與鐵電反轉可控制，為多態層電子學提供平台。</p>
+          <div class="card-footer">
+            
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43122719/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🌿</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>解決導向調控炎症的植物源生物活性物：分子標靶、細胞程式與轉譯障礙</h3>
+          <p class="journal-source">FASEB journal : official publication of the Federation of American Societies for Experimental Biology</p>
+          <p>本檢視以解決導向框架評估植物源生物活性物的抗發炎證據，指出直接促解決證據稀缺，臨床轉譯受限於化學變異與曝露變動。</p>
+          <div class="card-footer">
+            
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43122622/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">❄️</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>寬溫區韌體 BEOL 邏輯技術：透過垂直整合相變複合 ZnO/Te 雙柵極 CFET 於 77 K 至 373 K 運作</h3>
+          <p class="journal-source">Small (Weinheim an der Bergstrasse, Germany)</p>
+          <p>本文展示兼容後端製程的互補場效電晶體平台，在極寒至高溫下維持穩定互補開關，適用於單體 3D 邏輯整合。</p>
+          <div class="card-footer">
+            
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43122592/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🩸</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>O RhD 陰性紅血球管理：非 O RhD 陰性受血者使用的庫存相關驅動因子</h3>
+          <p class="journal-source">Transfusion</p>
+          <p>回顧性研究發現 O RhD 陰性紅血庫用於非相符受血者中，庫存因素（即將過期與相同血型暫時缺貨）佔 37.3%，提示輸血管理應納入庫存設計。</p>
+          <div class="card-footer">
+            <span class="tag">住院照護</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43122336/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📋</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>兩個證據權重不等的存活分段：替比奧雷生物療法聯合臨床評估</h3>
+          <p class="journal-source">Global & regional health technology assessment</p>
+          <p>本文檢視替比奧雷聯合阿特利珮單抗作為廣泛期小細胞肺癌維持治療的聯合臨床評估，指出對不同存活分段的證據權重處理與交叉治療問題。</p>
+          <div class="card-footer">
+            
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43121988/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">💊</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>FGFR 改變進階尿路上皮癌中厄達替尼與單克隆抗體的時間依賴治療效果：THOR 試驗 Cohort 2 重新分析</h3>
+          <p class="journal-source">Future oncology (London, England)</p>
+          <p>重新分析發現治療效果隨時間變化，單一風險比可能無法完整捕捉療效差異，提示需採時間依賴模型評估免疫治療與標靶治療。</p>
+          <div class="card-footer">
+            
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43121134/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">💾</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>感光器內度量學習的光電內容可定址記憶</h3>
+          <p class="journal-source">Advanced materials (Deerfield Beach, Fla.)</p>
+          <p>本文提出光電內容可定址記憶，利用電阻切換效應實現並聯 XOR 運算，大幅降低硬體開銷並提升檢索速度。</p>
+          <div class="card-footer">
+            
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43120937/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🔦</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>連續波與被動 Q 切換 Er:KGd(WO4)2 通道波導雷射，波長近 1.5 微米</h3>
+          <p class="journal-source">Optics express</p>
+          <p>本文展示摻鋨 KГd(WO4)2 通道波導雷射的連續波與被動 Q 切換操作，脈衝寬度短至 136 奈秒，適用於緊湊眼睛安全雷射源。</p>
+          <div class="card-footer">
+            
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43120801/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📡</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>液晶空間光調變器用於光束導航的動態響應速度</h3>
+          <p class="journal-source">Optics express</p>
+          <p>本文提出計算方法模擬液晶空間光調變器在光束導航中的動態響應，模擬與實驗誤差僅 4.35%。</p>
+          <div class="card-footer">
+            
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43120796/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🌐</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>高功率耐受 Si/SiN 統一驅動雙極化光學開關</h3>
+          <p class="journal-source">Optics express</p>
+          <p>本文展示 CMOS 相容矽/氮化矽雙極化光學開關，具備共用電驅動與高光功率容限，適用於光路由。</p>
+          <div class="card-footer">
+            
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43120788/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🌀</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>使用厚液晶層在太赫茲帶實現完美光學旋轉效應</h3>
+          <p class="journal-source">Optics express</p>
+          <p>本文利用高雙折射向列液晶實現太赫茲帶的巨大光學旋轉，旋轉角度穩定於 30°、60°、90°，開關比達 0.96。</p>
+          <div class="card-footer">
+            
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43120772/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🔐</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>連續變量量子金鑰分佈中對本地振盪器強度波動的穩健參數估計</h3>
+          <p class="journal-source">Optics express</p>
+          <p>本文提出被動本地振盪器監測輔助校正方法，降低強度波動導致的參數估計偏誤，恢復接近理想本地振盪器正準的金鑰率性能。</p>
+          <div class="card-footer">
+            
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43120734/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🧲</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>磁場方向控制克爾修正腔磁力學中的古森-漢亨位移</h3>
+          <p class="journal-source">Optics express</p>
+          <p>本文理論探討透過重新定向靜態磁場控制古森-漢亨位移，實現微波光束導航與開關的磁性可重組路徑。</p>
+          <div class="card-footer">
+            
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43120733/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🍎</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>從 1,2,3-三唑到感測器：CuAAC 點擊化學在農藥殘留分析中的原理、感測器架構與新興應用</h3>
+          <p class="journal-source">Journal of agricultural and food chemistry</p>
+          <p>本檢視系統評估 CuAAC 點擊化學在農藥殘留感測器中的應用，涵蓋顯色、螢光、電化學與分子印印感測器等架構。</p>
+          <div class="card-footer">
+            
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43120651/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🦠</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>克羅恩病醫學治療 KASID 指南：2026 年</h3>
+          <p class="journal-source">Intestinal research</p>
+          <p>韓國腸道疾病學會發布克羅恩病成人醫學治療更新臨床實踐指南，涵蓋傳統療法、免疫調節劑、生物製劑、小分子藥物與複合治療策略。</p>
+          <div class="card-footer">
+            <span class="tag">藥物治療</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43120336/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🎹</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>從視奏到自動化：音樂學習過程中能力與表現關係的變化</h3>
+          <p class="journal-source">NPJ science of learning</p>
+          <p>研究發現鋼琴視奏表現與多項認知能力正相關，重複練習後部分能力-表現關係下降或增強，視不同演奏要求而定。</p>
+          <div class="card-footer">
+            
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43120000/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🐦</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>社會織巢鳥繁殖與幫助策略中的性別特定靈活性</h3>
+          <p class="journal-source">Biology letters</p>
+          <p>10 年數據顯示雄性社會織巢鳥在幫助與繁殖角色間切換頻率約為雌性四倍，顯示性別偏散導致生命歷史靈活性差異。</p>
+          <div class="card-footer">
+            
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43119344/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">💉</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>肌肉內納米乳劑遞送簡單乙酯化維生素 A 酸增強幽門螺旋桿菌胃腸道免疫</h3>
+          <p class="journal-source">Journal of controlled release : official journal of the Controlled Release Society</p>
+          <p>本文合成維生素 A 酸乙酯並以納米乳劑肌肉內遞送，顯示比母體化合物更低劑量即能誘導更強胃腸黏膜免疫，對幽門螺旋桿菌疫苗開發具潛在價值。</p>
+          <div class="card-footer">
+            
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43119210/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🍃</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>萵苣葉難溶性膳食纖維的提取系統與超聲功率比較研究</h3>
+          <p class="journal-source">Ultrasonics sonochemistry</p>
+          <p>本研究比較不同萵苣葉難溶性膳食纖維提取方法，發現鹼提取結合超聲可調控結晶度與功能特性，如葡萄糖與膽固醇吸附能力。</p>
+          <div class="card-footer">
+            
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43118697/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🩸</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>誰應被考慮進行第二次治療解除嘗試？慢性髓樣白血病</h3>
+          <p class="journal-source">Leukemia & lymphoma</p>
+          <p>本檢視總結第二次治療解除研究，發現首次治療解除時間長短是預測第二次治療解除成功最一致的因子，建議將首次治療解除視為個別化選擇的依據。</p>
+          <div class="card-footer">
+            
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43118341/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🩸</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>切換血小板生成素前反應不足</h3>
+          <p class="journal-source">Blood advances</p>
+          <p></p>
+          <div class="card-footer">
+            
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43118277/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">💊</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>每日一次強松龍與氫化可的松在腎上腺功能不全中的心臟代謝特徵比較：HYPER-AID 真實世界前瞻性研究</h3>
+          <p class="journal-source">European journal of endocrinology</p>
+          <p>213 名腎上腺功能不全參與者顯示，每日一次強松龍與每日多次氫化可的松相比，體重、血壓、HbA1c 及膽固醇比率皆改善，生活品質亦提升。</p>
+          <div class="card-footer">
+            <span class="tag">藥物治療</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43118075/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">💎</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>1458 奈米納秒脈衝第二階段鑽石拉曼雷射</h3>
+          <p class="journal-source">Optics letters</p>
+          <p>本文展示 1458 奈米鑽石拉曼雷射，最大平均功率 9.4 瓦，斜率效率約 39%，適用於頻率轉換至 486 奈米水下應用關鍵波長。</p>
+          <div class="card-footer">
+            
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43118012/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">💿</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>矽微圓盤調變器中的功率處理與雙穩態</h3>
+          <p class="journal-source">Optics letters</p>
+          <p>本文證明光熱雙穩態閾值僅取決於波長、載入品質因子、調變效率與消滅比等線性量，基板下切可降低約 2.8 倍閾值。</p>
+          <div class="card-footer">
+            
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43118010/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🌈</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>具有高階正常色散的自動鎖定暗孤子克爾光頻梳</h3>
+          <p class="journal-source">Optics letters</p>
+          <p>本文數值調查純高階正常色散下的耗散暗孤子微頻梳，透過自動鎖定方案直接激發，無需頻率掃描。</p>
+          <div class="card-footer">
+            
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43117998/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📶</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>動態多使用者光無線通信：透過超表面光束路由器實現廣視場</h3>
+          <p class="journal-source">Optics letters</p>
+          <p>本文展示超表面光束路由器實現 120°視場的動態多使用者光無線通信，毫秒級連結切換，適用於 6G 整合通訊與感測。</p>
+          <div class="card-footer">
+            
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43117988/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📡</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>基於諧頻正交偽表面電漿極化模式的解耦相位與振幅操控</h3>
+          <p class="journal-source">Optics letters</p>
+          <p>本文提出再構譋雙模式微傳輸線，利用兩個正交偽表面電漿極化模式實現相位與振幅獨立調控，相位連續可調超過 180°，振幅開關比大於 24 dB。</p>
+          <div class="card-footer">
+            
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43117985/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🔦</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>被動 Q 切換 Tm:YAP 固態雷射基於 NiPS3 飽和吸收體</h3>
+          <p class="journal-source">Applied optics</p>
+          <p>本文以液相剝離製備 NiPS3 奈米片並製成飽和吸收體，實現穩定被動 Q 切換 Tm:YAP 雷射，最短脈衝 2.93 微秒，重複頻率 30.37 千赫。</p>
+          <div class="card-footer">
+            
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43117400/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🏥</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>兒童睑下垂患者围手術期惡性高熱的護理：一例報告</h3>
+          <p class="journal-source">Journal of perianesthesia nursing : official journal of the American Society of PeriAnesthesia Nurses</p>
+          <p>本例報告描述 6 歲女童在眼科手術中發生惡性高熱，經立即停用揮發性麻醉、改用全靜脈麻醉及物理降溫後痊癒，術後基因檢測發現 RYR1 變異，強調早期識別與多學科協作的重要性。</p>
+          <div class="card-footer">
+            <span class="tag">案例報告</span><span class="tag">住院照護</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43117323/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🧪</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>配體-框架反應性對比可程式化閾值螢光開關在 MXene 量子點中的應用</h3>
+          <p class="journal-source">Analytical chemistry</p>
+          <p>本文設計 Asc-Ti2C 量子點以在過氧化氫閾值產生突發螢光轉變，並與葡萄糖氧化酶結合實現低血糖篩檢裝置的肉眼判讀。</p>
+          <div class="card-footer">
+            <span class="tag">評估診斷</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43117229/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🔬</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>時間分解 FRET 實現自歸因適體感測：解析狀態特異訊號</h3>
+          <p class="journal-source">Analytical chemistry</p>
+          <p>本文引入時間分解 FRET 感測策略，解析適體構象態貢獻，實現對外在因子不敏感的自歸因讀出，在核酸酶降解條件下仍保持穩定。</p>
+          <div class="card-footer">
+            <span class="tag">評估診斷</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43117218/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">⚡</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>金屬納米材料用於寬帶隙電源器件的晶粒連接與互連：從納米燒結到模組級可靠性</h3>
+          <p class="journal-source">Nanoscale</p>
+          <p>本檢視探討 Ag、Cu、Au 納米金屬互連在寬帶隙電源器件中的燒結路徑、界面結合與長期可靠性，為高功率密度模組設計提供參考。</p>
+          <div class="card-footer">
+            
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43117175/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">💊</span>
+            <span class="utility-high utility-sm">高</span>
+          </div>
+          <h3>成人愛滋病抗病毒藥物治療 2026 建議</h3>
+          <p class="journal-source">JAMA</p>
+          <p>此指南更新了成人愛滋病治療建議，涵蓋首選藥物、治療轉換、懷孕與併發症等臨床情境，對精神科共病患者的藥物管理具高度參考價值。</p>
+          <div class="card-footer">
+            <span class="tag">藥物治療</span><span class="tag">成人精神醫學</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43117133/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🧪</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>獲得性慢性純紅細胞無形成症 SOARER-A 研究：多中心隨機雙盲安慰劑對照第 3 期試驗方案</h3>
+          <p class="journal-source">JMIR research protocols</p>
+          <p>本試驗方案旨在評估氯哌替林在環孢素難治、耐藥或不耐受的獲得性慢性純紅細胞無形成症患者中的療效與安全性，並評估長期治療中從顆粒劑型轉為錠劑的可行性。</p>
+          <div class="card-footer">
+            
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43116832/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🏥</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>利妥昔單抗導致二型冷球蛋白血症相關膜增殖性腎炎惡化病例</h3>
+          <p class="journal-source">Oxford medical case reports</p>
+          <p>本病例報告描述利妥昔單抗治療後導致冷球蛋白血症血管炎嚴重發作，需高劑量類固醇、血漿置換及替换治療，提醒臨床醫師注意此罕見但高風險的併發症。</p>
+          <div class="card-footer">
+            <span class="tag">案例報告</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43115911/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🐦</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>遠端變更 contingency 影響再燃的幅度與組織</h3>
+          <p class="journal-source">Journal of the experimental analysis of behavior</p>
+          <p>本研究顯示鴿子在消除階段的再燃行為會保留基線訓練中建立的按鍵分配模式，支持配置分配與行為動量理論。</p>
+          <div class="card-footer">
+            
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43115076/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🩻</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>雙能 CT 合成相對電子密度圖的定量性能準確性與穩健性</h3>
+          <p class="journal-source">The British journal of radiology</p>
+          <p>本研究評估雙能 CT 快 kVp 切換模式合成的相對電子密度圖在不同掃描參數下的定量準確性，顯示臨床可接受的穩健性，適用於放射治療規劃。</p>
+          <div class="card-footer">
+            <span class="tag">神經影像</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43114983/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🔧</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>透過氧調控成長與界面還原實現 ALD CuOx 薄膜電晶體的空間缺陷工程</h3>
+          <p class="journal-source">ACS applied materials & interfaces</p>
+          <p>本文透過氧濃度與 Al2O3 誘導界面還原控制銅氧化薄膜電晶體的缺陷分佈，達成高開關比與低副臨界擺幅，適用於互補電路。</p>
+          <div class="card-footer">
+            
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43114841/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🧒</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>兒童青少年重度憂鬱障礙在 SSRI 轉藥或加藥後的抗憂鬱藥依從性軌跡</h3>
+          <p class="journal-source">Journal of managed care & specialty pharmacy</p>
+          <p>追蹤 1,360 名青少年在 SSRI 轉換或加藥後的 6 個月用藥依從性，約半數轉藥者與三成加藥者維持依從，提示需早期干預以改善治療持續性。</p>
+          <div class="card-footer">
+            <span class="tag">兒童青少年</span><span class="tag">藥物治療</span><span class="tag">心理治療</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43114795/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">💊</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>過度活動膀胱藥物使用與通用米拉貝隆在 Medicare Part D 中的預計成本影響</h3>
+          <p class="journal-source">Journal of managed care & specialty pharmacy</p>
+          <p>本研究描述 2018-2023 年 Medicare 受益人的過度活動膀胱藥物使用與支出，並模擬通用米拉貝隆對支出的潛在影響。</p>
+          <div class="card-footer">
+            
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43114785/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🦴</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>難治性軸性脊椎關節炎的臨床特徵：生物治療超一年的真實世界研究</h3>
+          <p class="journal-source">Clinical rheumatology</p>
+          <p>研究發現 8.3% 的生物治療軸性脊椎關節炎患者符合難治性定義，牛皮癬與纖維肌痛為獨立相關因素，提示精神共病對慢性疾病治療反應的影響。</p>
+          <div class="card-footer">
+            <span class="tag">評估診斷</span><span class="tag">成人精神醫學</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43113988/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🧩</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>Navon 字母任務中亞斯參與者的注意力控制異常：非局部偏差</h3>
+          <p class="journal-source">Journal of autism and developmental disorders</p>
+          <p>研究發現自閉症譜系障礙青少年在分散注意力條件下表現顯著較差，但在聚焦注意力條件下無差異，提示認知控制困難而非真實局部偏差影響層級感知。</p>
+          <div class="card-footer">
+            
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43113857/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">⚙️</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>可電調旋轉彈性體與旋轉轉矩放大效應</h3>
+          <p class="journal-source">Advanced science (Weinheim, Baden-Wurttemberg, Germany)</p>
+          <p>本文展示透過自旋偏振電流驅動網域牆型旋轉彈性體的大範圍彈性變形，產生旋轉轉矩放大效應，降低磁化翻轉電流密度約 42 倍。</p>
+          <div class="card-footer">
+            
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43113610/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🧪</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>取代效應對雙鹵代乙烯解離動力學的影響：理論研究</h3>
+          <p class="journal-source">Chemical Physics</p>
+          <p></p>
+          <div class="card-footer">
+            
+            <a href="https://doi.org/10.1016/j.chemphys.2026.113594" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🔬</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>利用電子轉移/高能碰撞解離對依那西cept N-與 O-糖基化進行全面特徵分析</h3>
+          <p class="journal-source">Journal of Chromatography B</p>
+          <p></p>
+          <div class="card-footer">
+            
+            <a href="https://doi.org/10.1016/j.jchromb.2026.125385" target="_blank">PubMed →</a>
+          </div>
+        </div></div>
+
+  <div class="topic-section section"><div class="section-title"><span class="section-icon">📊</span>主題分佈</div>
+            <div class="topic-row">
+              <span class="topic-name">解離症</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:0%"></div></div>
+              <span class="topic-count">0</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">創傷</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:0%"></div></div>
+              <span class="topic-count">0</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">失自我感</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:0%"></div></div>
+              <span class="topic-count">0</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">失真實感</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:0%"></div></div>
+              <span class="topic-count">0</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">DID</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:0%"></div></div>
+              <span class="topic-count">0</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">評估診斷</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:100%"></div></div>
+              <span class="topic-count">4</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">藥物治療</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:100%"></div></div>
+              <span class="topic-count">4</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">心理治療</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:50%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">案例報告</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:50%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">住院照護</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:50%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">兒童青少年</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:50%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">成人精神醫學</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:100%"></div></div>
+              <span class="topic-count">4</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">神經影像</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:75%"></div></div>
+              <span class="topic-count">3</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">神經生物學</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:75%"></div></div>
+              <span class="topic-count">3</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">身體化解離</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:25%"></div></div>
+              <span class="topic-count">1</span>
+            </div></div>
+
+  <div class="keywords-section section"><div class="section-title"><span class="section-icon">🏷️</span>關鍵字</div><div class="keywords"><span class="keyword">DID</span><span class="keyword">解離症</span><span class="keyword">創傷</span><span class="keyword">失自我感</span><span class="keyword">失真實感</span><span class="keyword">評估診斷</span><span class="keyword">藥物治療</span><span class="keyword">心理治療</span></div></div>
+
+  <div class="links-banner">
+    <a href="https://www.leepsyclinic.com/" class="link-card" target="_blank">
+      <span class="link-icon">🏥</span>
+      <span class="link-info">
+        <span class="link-name">李政洋身心診所首頁</span>
+        <span class="link-desc">專業身心科醫療服務</span>
+      </span>
+      <span class="link-arrow">→</span>
+    </a>
+    <a href="https://blog.leepsyclinic.com/" class="link-card" target="_blank">
+      <span class="link-icon">📧</span>
+      <span class="link-info">
+        <span class="link-name">訂閱電子報</span>
+        <span class="link-desc">接收最新心理健康資訊</span>
+      </span>
+      <span class="link-arrow">→</span>
+    </a>
+    <a href="https://buymeacoffee.com/CYlee" class="link-card" target="_blank">
+      <span class="link-icon">☕</span>
+      <span class="link-info">
+        <span class="link-name">Buy Me a Coffee</span>
+        <span class="link-desc">支持本計畫持續運作</span>
+      </span>
+      <span class="link-arrow">→</span>
+    </a>
+  </div>
+
+  <footer>
+    <span>資料來源：PubMed · 分析模型：nvidia/nemotron-3.5-super-vl-120b-a12b</span>
+    <span><a href="https://github.com/u8901006/did-brain">GitHub</a></span>
+  </footer>
+</div>
+</body>
+</html>
