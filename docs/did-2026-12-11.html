@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>DID Brain · 解離性身份障礙文獻日報 · 2026年12月11日</title>
+<meta name="description" content="2026年12月11日 DID 解離性身份障礙文獻日報，由 AI 自動彙整 PubMed 最新論文"/>
+<style>
+  :root { --bg: #f6f1e8; --surface: #fffaf2; --line: #d8c5ab; --text: #2b2118; --muted: #766453; --accent: #8c4f2b; --accent-soft: #ead2bf; --card-bg: color-mix(in srgb, var(--surface) 92%, white); }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: radial-gradient(circle at top, #fff6ea 0, var(--bg) 55%, #ead8c6 100%); color: var(--text); font-family: "Noto Sans TC", "PingFang TC", "Helvetica Neue", Arial, sans-serif; min-height: 100vh; overflow-x: hidden; }
+  .container { position: relative; z-index: 1; max-width: 880px; margin: 0 auto; padding: 60px 32px 80px; }
+  header { display: flex; align-items: center; gap: 16px; margin-bottom: 52px; animation: fadeDown 0.6s ease both; }
+  .logo { width: 48px; height: 48px; border-radius: 14px; background: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; box-shadow: 0 4px 20px rgba(140,79,43,0.25); }
+  .header-text h1 { font-size: 22px; font-weight: 700; color: var(--text); letter-spacing: -0.3px; }
+  .header-meta { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; align-items: center; }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; letter-spacing: 0.3px; }
+  .badge-date { background: var(--accent-soft); border: 1px solid var(--line); color: var(--accent); }
+  .badge-count { background: rgba(140,79,43,0.06); border: 1px solid var(--line); color: var(--muted); }
+  .badge-source { background: transparent; color: var(--muted); font-size: 11px; padding: 0 4px; }
+  .summary-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 28px 32px; margin-bottom: 32px; box-shadow: 0 20px 60px rgba(61,36,15,0.06); animation: fadeUp 0.5s ease 0.1s both; }
+  .summary-card h2 { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.6px; color: var(--accent); margin-bottom: 16px; }
+  .summary-text { font-size: 15px; line-height: 1.8; color: var(--text); }
+  .section { margin-bottom: 36px; animation: fadeUp 0.5s ease both; }
+  .section-title { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .section-icon { width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; background: var(--accent-soft); }
+  .news-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 22px 26px; margin-bottom: 12px; box-shadow: 0 8px 30px rgba(61,36,15,0.04); transition: background 0.2s, border-color 0.2s, transform 0.2s; }
+  .news-card:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(61,36,15,0.08); }
+  .news-card.featured { border-left: 3px solid var(--accent); }
+  .news-card.featured:hover { border-color: var(--accent); }
+  .card-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .rank-badge { background: var(--accent); color: #fff7f0; font-weight: 700; font-size: 12px; padding: 2px 8px; border-radius: 6px; }
+  .emoji-icon { font-size: 18px; }
+  .card-header-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .emoji-sm { font-size: 14px; }
+  .news-card h3 { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 8px; line-height: 1.5; }
+  .journal-source { font-size: 12px; color: var(--accent); margin-bottom: 8px; opacity: 0.8; }
+  .news-card p { font-size: 13.5px; line-height: 1.75; color: var(--muted); }
+  .card-footer { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .tag { padding: 2px 9px; background: var(--accent-soft); border-radius: 999px; font-size: 11px; color: var(--accent); }
+  .news-card a { font-size: 12px; color: var(--accent); text-decoration: none; opacity: 0.7; margin-left: auto; }
+  .news-card a:hover { opacity: 1; }
+  .utility-high { color: #5a7a3a; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(90,122,58,0.1); border-radius: 4px; }
+  .utility-mid { color: #9f7a2e; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(159,122,46,0.1); border-radius: 4px; }
+  .utility-low { color: var(--muted); font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(118,100,83,0.08); border-radius: 4px; }
+  .utility-sm { font-size: 10px; }
+  .pico-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; padding: 12px; background: rgba(255,253,249,0.8); border-radius: 14px; border: 1px solid var(--line); }
+  .pico-item { display: flex; gap: 8px; align-items: baseline; }
+  .pico-label { font-size: 10px; font-weight: 700; color: #fff7f0; background: var(--accent); padding: 2px 6px; border-radius: 4px; flex-shrink: 0; }
+  .pico-text { font-size: 12px; color: var(--muted); line-height: 1.4; }
+  .keywords-section { margin-bottom: 36px; }
+  .keywords { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .keyword { padding: 5px 14px; background: var(--accent-soft); border: 1px solid var(--line); border-radius: 20px; font-size: 12px; color: var(--accent); cursor: default; transition: background 0.2s; }
+  .keyword:hover { background: rgba(140,79,43,0.18); }
+  .topic-section { margin-bottom: 36px; }
+  .topic-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .topic-name { font-size: 13px; color: var(--muted); width: 100px; flex-shrink: 0; text-align: right; }
+  .topic-bar-bg { flex: 1; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+  .topic-bar { height: 100%; background: linear-gradient(90deg, var(--accent), #c47a4a); border-radius: 4px; transition: width 0.6s ease; }
+  .topic-count { font-size: 12px; color: var(--accent); width: 24px; }
+  .links-banner { margin-top: 48px; display: flex; flex-direction: column; gap: 12px; animation: fadeUp 0.5s ease 0.4s both; }
+  .link-card { display: flex; align-items: center; gap: 14px; padding: 18px 24px; background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; text-decoration: none; color: var(--text); transition: all 0.2s; box-shadow: 0 8px 30px rgba(61,36,15,0.04); }
+  .link-card:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(61,36,15,0.08); }
+  .link-icon { font-size: 28px; flex-shrink: 0; }
+  .link-info { flex: 1; }
+  .link-name { font-size: 15px; font-weight: 700; color: var(--text); }
+  .link-desc { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .link-arrow { font-size: 18px; color: var(--accent); font-weight: 700; }
+  footer { margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; animation: fadeUp 0.5s ease 0.5s both; }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--accent); }
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  @media (max-width: 600px) { .container { padding: 36px 18px 60px; } .summary-card, .news-card { padding: 20px 18px; } .pico-grid { grid-template-columns: 1fr; } footer { flex-direction: column; gap: 6px; text-align: center; } .topic-name { width: 70px; font-size: 11px; } .links-banner { gap: 8px; } .link-card { padding: 14px 18px; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="logo">🧠</div>
+    <div class="header-text">
+      <h1>DID Brain · 解離性身份障礙文獻日報</h1>
+      <div class="header-meta">
+        <span class="badge badge-date">📅 2026年12月11日</span>
+        <span class="badge badge-count">📊 9 篇文獻</span>
+        <span class="badge badge-source">Powered by PubMed + NVIDIA AI</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="summary-card">
+    <h2>📋 今日文獻趨勢</h2>
+    <p class="summary-text">今日抓取的文獻中僅少數與解離性身份障礙（DID）/解離症相關，其餘為非精神醫學領域（如藥學、免疫學、奈米材料等）文章。值得關注的亮點包括多國研究持續探討 DID 的精神病共病併發率、身份擴散與創傷關聯，以及敘事與創傷導向夫妻治療的臨床應用前景。</p>
+  </div>
+
+  <div class="section"><div class="section-title"><span class="section-icon">⭐</span>今日精選 TOP Picks</div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#1</span>
+            <span class="emoji-icon">📊</span>
+            <span class="utility-high">高實用性</span>
+          </div>
+          <h3>解離性身份障礙的精神病共病：一項元分析</h3>
+          <p class="journal-source"> · Psychiatric comorbidity in dissociative identity disorder: A meta-analysis</p>
+          <p>針對 24 篇研究（N=858）的元分析顯示，DID 案主的 PTSD 共病率最高達 87.44%，其次為重大憂鬱症與邊界人格障礙，提醒臨床評估時應同時篩檢創傷相關共病，以減少診斷不確定性。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">成人 DID 案主</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">NA（觀察性元分析）</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">NA</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">精神疾病共病盛行率（PTSD、MDD、BPD 等）</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">解離症</span><span class="tag">DID</span><span class="tag">PTSD</span><span class="tag">評估診斷</span><span class="tag">創傷</span><span class="tag">系統性回顧</span>
+            <a href="https://www.semanticscholar.org/paper/2042d3fe490f54b0179ae285adf05b534f015813" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#2</span>
+            <span class="emoji-icon">🗣️</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>「我現在跟誰說話？」：解離性身份障礙中身份規模化的語用學研究</h3>
+          <p class="journal-source">Language in Society · ‘Who am I talking to now’?: Scaling identity in dissociative identity disorder</p>
+          <p>透過與九位美國 DID 案主的族誌訪談，探討不同人格狀態（alter）如何在互動中被索引為獨立說話者，揭示身份在「多重性」與「單一性」規模之間的動態建構，對臨床理解 DID 身份碎片化具有獨特貢獻。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">九位自認患有 DID 的美國成人</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">民族誌訪談（質性研究）</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">NA</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">人格狀態在對話中的索引方式與身份規模化模式</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">解離症</span><span class="tag">DID</span><span class="tag">創傷</span><span class="tag">心理治療</span><span class="tag">成人精神醫學</span>
+            <a href="https://www.semanticscholar.org/paper/d9028eb930ff6224729e2813fc58f3c73ee7061f" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#3</span>
+            <span class="emoji-icon">🧠</span>
+            <span class="utility-high">高實用性</span>
+          </div>
+          <h3>解離性身份障礙的病因與臨床理解：最新綜述</h3>
+          <p class="journal-source">Nordic Psychology · The aetiology and clinical understanding of dissociative identity disorder – a state-of-the-art review</p>
+          <p>綜述 DID 的病因學與臨床現況，強調創傷（特別是童年複雜創傷）在解離性身份形成中的核心角色，並提供臨床評估與治療方向的最新知識。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">DID 相關文獻</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">NA（狀態綜述）</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">NA</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">DID 病因、臨床表現與評估治療建議</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">解離症</span><span class="tag">DID</span><span class="tag">創傷</span><span class="tag">童年創傷</span><span class="tag">評估診斷</span><span class="tag">系統性回顧</span>
+            <a href="https://www.semanticscholar.org/paper/548eb5fb5a20f67bc215c69c39b9b78c98586e0f" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#4</span>
+            <span class="emoji-icon">💑</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>持有多重性：針對解離性身份障礙的敘事與創傷導向夫妻治療</h3>
+          <p class="journal-source">Sexual and Relationship Therapy · Holding multiplicity: narrative and trauma-informed couples therapy for dissociative identity disorder</p>
+          <p>介紹結合敘事治療與創傷導向原則的夫妻治療模式，協助 DID 案主及其伴侶處理身份多重性與關係影響，填補 DID 關係治療的臨床空白。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">DID 案主及其伴侶</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">敘事與創傷導向夫妻治療</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">NA</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">關係功能與身份整合的臨床效果</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">解離症</span><span class="tag">DID</span><span class="tag">創傷</span><span class="tag">心理治療</span><span class="tag">成人精神醫學</span>
+            <a href="https://www.semanticscholar.org/paper/f00c9051194c87e3442c7f967fbb092837a70bf0" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#5</span>
+            <span class="emoji-icon">💊</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>基於拉薩多多模式治療在改善解離性身份障礙患者自我概念方面的作用</h3>
+          <p class="journal-source">مجلة علوم التربية · The Role of Lazarus's Multimodal Therapy in Improving Self-Concept Among a Sample of Patients with Dissociative Identity Disorder at Al-Razi Psychiatric Hospital</p>
+          <p>準實驗研究顯示，結合藥物治療與拉薩多 BASIC-ID 多模式心理治療，可顯著改善 DID 案主的自我概念（身體、人格、社會及臨床層面），且療效在三個月追蹤後仍持續。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">12 位 DID 女性案主</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">藥物治療 + 拉薩多多模式心理治療（16 週）</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">僅接受心理治療之對照組</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">自我概念量表分數（前後測與三個月追蹤）</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">解離症</span><span class="tag">DID</span><span class="tag">心理治療</span><span class="tag">案例報告</span><span class="tag">兒童青少年</span><span class="tag">成人精神醫學</span>
+            <a href="https://www.semanticscholar.org/paper/af2aa0600eee48dea40a13273641b5adf3b881bb" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#6</span>
+            <span class="emoji-icon">🎬</span>
+            <span class="utility-low">低實用性</span>
+          </div>
+          <h3>電影《玻璃堡壘》中主角解離性身份障礙的描繪分析</h3>
+          <p class="journal-source">INTERACTION: Jurnal Pendidikan Bahasa · Portrayal of Dissociative Identity Disorder Experienced by The Main Character in “Glass” (2019) Movie</p>
+          <p>質性分析電影《Glass》中主角 Kevin 的 DID 呈現，發現其符合 DSM-5 七項診斷標準中的六項，可作為大眾媒體理解 DID 的參考，但也提醒需批判性檢視媒體對精神疾病的描繪。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">電影《Glass》主角 Kevin</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">NA（電影內容分析）</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">DSM-5 DID 診斷標準</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">角色症狀與 DSM-5 標準的符合程度</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">解離症</span><span class="tag">DID</span><span class="tag">失自我感</span><span class="tag">失真實感</span><span class="tag">案例報告</span>
+            <a href="https://www.semanticscholar.org/paper/7b6e7fb65348a9e6e8b2fe585f7b1e0e19c801fa" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#7</span>
+            <span class="emoji-icon">📝</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>評論：解離症狀作為 DID 與創傷後/邊界呈現之治療結果的系統性回顧</h3>
+          <p class="journal-source">European Journal of Trauma & Dissociation · Comment on “Dissociative symptoms as a treatment outcome in dissociative identity disorder and in posttraumatic and borderline presentations: A systematic review of randomized controlled trials”</p>
+          <p>對既有系統性回顧的評論，討論解離症狀作為 DID 與創傷後/邊界呈現之治療結果的測量與解釋問題，強調臨床試驗需更嚴謹地定義解離症狀的終點指標。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">DID 與創傷後/邊界人格呈現之案主</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">NA（文獻評論）</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">NA</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">解離症狀作為治療結果的測量妥當性</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">解離症</span><span class="tag">DID</span><span class="tag">PTSD</span><span class="tag">cPTSD</span><span class="tag">評估診斷</span><span class="tag">系統性回顧</span>
+            <a href="https://www.semanticscholar.org/paper/e8552f6e8deba67e7fbac566adee8ca554a80636" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#8</span>
+            <span class="emoji-icon">🏛️</span>
+            <span class="utility-low">低實用性</span>
+          </div>
+          <h3>阿富汗塔利班統治下的財務鎖匙：制裁、採礦治理與受管控的解離</h3>
+          <p class="journal-source">The Extractive Industries and Society · Financial lock and key at Mes Aynak: Sanctions, extractive governance, and managed dissociation in Taliban-ruled Afghanistan</p>
+          <p>社會科學文章，以「受管控的解離」（managed dissociation）為隱喻探討阿富汗採礦治理與制裁，與臨床 DID/解離症無直接關聯。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">NA（社會科學）</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">NA</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">NA</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">NA</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">解離症</span>
+            <a href="https://doi.org/10.1016/j.exis.2026.102110" target="_blank">閱讀原文 →</a>
+          </div>
+        </div></div>
+
+  <div class="section"><div class="section-title"><span class="section-icon">📚</span>其他值得關注的文獻</div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">👧</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>解離性痙攣障礙的順勢療法處置：一個病例報告</h3>
+          <p class="journal-source">International Journal of High Dilution Research - ISSN 1982-6206</p>
+          <p>病例報告描述一位 12 歲女童經過個體化順勢療法（Lycopodium clavatum 200c）後，ADES-II 與 HAM-A 分數顯著下降，提示可能有助於解離性痙攣障礙，但證據層級低。</p>
+          <div class="card-footer">
+            <span class="tag">解離症</span><span class="tag">案例報告</span><span class="tag">兒童青少年</span>
+            <a href="https://www.semanticscholar.org/paper/1cf42383706467d298cb8804a9c4d747156bc56a" target="_blank">PubMed →</a>
+          </div>
+        </div></div>
+
+  <div class="topic-section section"><div class="section-title"><span class="section-icon">📊</span>主題分佈</div>
+            <div class="topic-row">
+              <span class="topic-name">解離症</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:100%"></div></div>
+              <span class="topic-count">8</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">DID</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:100%"></div></div>
+              <span class="topic-count">8</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">創傷</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:63%"></div></div>
+              <span class="topic-count">5</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">PTSD</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:38%"></div></div>
+              <span class="topic-count">3</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">評估診斷</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:38%"></div></div>
+              <span class="topic-count">3</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">心理治療</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:50%"></div></div>
+              <span class="topic-count">4</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">系統性回顧</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:25%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">案例報告</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:25%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">兒童青少年</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:25%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">成人精神醫學</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:50%"></div></div>
+              <span class="topic-count">4</span>
+            </div></div>
+
+  <div class="keywords-section section"><div class="section-title"><span class="section-icon">🏷️</span>關鍵字</div><div class="keywords"><span class="keyword">解離性身份障礙</span><span class="keyword">DID</span><span class="keyword">精神病共病</span><span class="keyword">創傷</span><span class="keyword">PTSD</span><span class="keyword">元分析</span><span class="keyword">身份規模化</span><span class="keyword">敘事治療</span><span class="keyword">多模式治療</span></div></div>
+
+  <div class="links-banner">
+    <a href="https://www.leepsyclinic.com/" class="link-card" target="_blank">
+      <span class="link-icon">🏥</span>
+      <span class="link-info">
+        <span class="link-name">李政洋身心診所首頁</span>
+        <span class="link-desc">專業身心科醫療服務</span>
+      </span>
+      <span class="link-arrow">→</span>
+    </a>
+    <a href="https://blog.leepsyclinic.com/" class="link-card" target="_blank">
+      <span class="link-icon">📧</span>
+      <span class="link-info">
+        <span class="link-name">訂閱電子報</span>
+        <span class="link-desc">接收最新心理健康資訊</span>
+      </span>
+      <span class="link-arrow">→</span>
+    </a>
+    <a href="https://buymeacoffee.com/CYlee" class="link-card" target="_blank">
+      <span class="link-icon">☕</span>
+      <span class="link-info">
+        <span class="link-name">Buy Me a Coffee</span>
+        <span class="link-desc">支持本計畫持續運作</span>
+      </span>
+      <span class="link-arrow">→</span>
+    </a>
+  </div>
+
+  <footer>
+    <span>資料來源：PubMed · 分析模型：nvidia/nemotron-3.5-super-vl-120b-a12b</span>
+    <span><a href="https://github.com/u8901006/did-brain">GitHub</a></span>
+  </footer>
+</div>
+</body>
+</html>
