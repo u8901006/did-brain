@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>DID Brain · 解離性身份障礙文獻日報 · 2026年12月23日</title>
+<meta name="description" content="2026年12月23日 DID 解離性身份障礙文獻日報，由 AI 自動彙整 PubMed 最新論文"/>
+<style>
+  :root { --bg: #f6f1e8; --surface: #fffaf2; --line: #d8c5ab; --text: #2b2118; --muted: #766453; --accent: #8c4f2b; --accent-soft: #ead2bf; --card-bg: color-mix(in srgb, var(--surface) 92%, white); }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: radial-gradient(circle at top, #fff6ea 0, var(--bg) 55%, #ead8c6 100%); color: var(--text); font-family: "Noto Sans TC", "PingFang TC", "Helvetica Neue", Arial, sans-serif; min-height: 100vh; overflow-x: hidden; }
+  .container { position: relative; z-index: 1; max-width: 880px; margin: 0 auto; padding: 60px 32px 80px; }
+  header { display: flex; align-items: center; gap: 16px; margin-bottom: 52px; animation: fadeDown 0.6s ease both; }
+  .logo { width: 48px; height: 48px; border-radius: 14px; background: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; box-shadow: 0 4px 20px rgba(140,79,43,0.25); }
+  .header-text h1 { font-size: 22px; font-weight: 700; color: var(--text); letter-spacing: -0.3px; }
+  .header-meta { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; align-items: center; }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; letter-spacing: 0.3px; }
+  .badge-date { background: var(--accent-soft); border: 1px solid var(--line); color: var(--accent); }
+  .badge-count { background: rgba(140,79,43,0.06); border: 1px solid var(--line); color: var(--muted); }
+  .badge-source { background: transparent; color: var(--muted); font-size: 11px; padding: 0 4px; }
+  .summary-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 28px 32px; margin-bottom: 32px; box-shadow: 0 20px 60px rgba(61,36,15,0.06); animation: fadeUp 0.5s ease 0.1s both; }
+  .summary-card h2 { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.6px; color: var(--accent); margin-bottom: 16px; }
+  .summary-text { font-size: 15px; line-height: 1.8; color: var(--text); }
+  .section { margin-bottom: 36px; animation: fadeUp 0.5s ease both; }
+  .section-title { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .section-icon { width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; background: var(--accent-soft); }
+  .news-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 22px 26px; margin-bottom: 12px; box-shadow: 0 8px 30px rgba(61,36,15,0.04); transition: background 0.2s, border-color 0.2s, transform 0.2s; }
+  .news-card:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(61,36,15,0.08); }
+  .news-card.featured { border-left: 3px solid var(--accent); }
+  .news-card.featured:hover { border-color: var(--accent); }
+  .card-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .rank-badge { background: var(--accent); color: #fff7f0; font-weight: 700; font-size: 12px; padding: 2px 8px; border-radius: 6px; }
+  .emoji-icon { font-size: 18px; }
+  .card-header-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .emoji-sm { font-size: 14px; }
+  .news-card h3 { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 8px; line-height: 1.5; }
+  .journal-source { font-size: 12px; color: var(--accent); margin-bottom: 8px; opacity: 0.8; }
+  .news-card p { font-size: 13.5px; line-height: 1.75; color: var(--muted); }
+  .card-footer { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .tag { padding: 2px 9px; background: var(--accent-soft); border-radius: 999px; font-size: 11px; color: var(--accent); }
+  .news-card a { font-size: 12px; color: var(--accent); text-decoration: none; opacity: 0.7; margin-left: auto; }
+  .news-card a:hover { opacity: 1; }
+  .utility-high { color: #5a7a3a; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(90,122,58,0.1); border-radius: 4px; }
+  .utility-mid { color: #9f7a2e; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(159,122,46,0.1); border-radius: 4px; }
+  .utility-low { color: var(--muted); font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(118,100,83,0.08); border-radius: 4px; }
+  .utility-sm { font-size: 10px; }
+  .pico-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; padding: 12px; background: rgba(255,253,249,0.8); border-radius: 14px; border: 1px solid var(--line); }
+  .pico-item { display: flex; gap: 8px; align-items: baseline; }
+  .pico-label { font-size: 10px; font-weight: 700; color: #fff7f0; background: var(--accent); padding: 2px 6px; border-radius: 4px; flex-shrink: 0; }
+  .pico-text { font-size: 12px; color: var(--muted); line-height: 1.4; }
+  .keywords-section { margin-bottom: 36px; }
+  .keywords { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .keyword { padding: 5px 14px; background: var(--accent-soft); border: 1px solid var(--line); border-radius: 20px; font-size: 12px; color: var(--accent); cursor: default; transition: background 0.2s; }
+  .keyword:hover { background: rgba(140,79,43,0.18); }
+  .topic-section { margin-bottom: 36px; }
+  .topic-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .topic-name { font-size: 13px; color: var(--muted); width: 100px; flex-shrink: 0; text-align: right; }
+  .topic-bar-bg { flex: 1; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+  .topic-bar { height: 100%; background: linear-gradient(90deg, var(--accent), #c47a4a); border-radius: 4px; transition: width 0.6s ease; }
+  .topic-count { font-size: 12px; color: var(--accent); width: 24px; }
+  .links-banner { margin-top: 48px; display: flex; flex-direction: column; gap: 12px; animation: fadeUp 0.5s ease 0.4s both; }
+  .link-card { display: flex; align-items: center; gap: 14px; padding: 18px 24px; background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; text-decoration: none; color: var(--text); transition: all 0.2s; box-shadow: 0 8px 30px rgba(61,36,15,0.04); }
+  .link-card:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(61,36,15,0.08); }
+  .link-icon { font-size: 28px; flex-shrink: 0; }
+  .link-info { flex: 1; }
+  .link-name { font-size: 15px; font-weight: 700; color: var(--text); }
+  .link-desc { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .link-arrow { font-size: 18px; color: var(--accent); font-weight: 700; }
+  footer { margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; animation: fadeUp 0.5s ease 0.5s both; }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--accent); }
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  @media (max-width: 600px) { .container { padding: 36px 18px 60px; } .summary-card, .news-card { padding: 20px 18px; } .pico-grid { grid-template-columns: 1fr; } footer { flex-direction: column; gap: 6px; text-align: center; } .topic-name { width: 70px; font-size: 11px; } .links-banner { gap: 8px; } .link-card { padding: 14px 18px; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="logo">🧠</div>
+    <div class="header-text">
+      <h1>DID Brain · 解離性身份障礙文獻日報</h1>
+      <div class="header-meta">
+        <span class="badge badge-date">📅 2026年12月23日</span>
+        <span class="badge badge-count">📊 26 篇文獻</span>
+        <span class="badge badge-source">Powered by PubMed + NVIDIA AI</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="summary-card">
+    <h2>📋 今日文獻趨勢</h2>
+    <p class="summary-text">本次 PubMed 檢索之 26 篇文獻多為生物材料、醫學工程與一般臨床研究，與解離性身份障礙（DID）及創傷相關之精神醫學文獻極少，未發現可直接用於 DID 臨床實踐之核心論文，需持續追蹤專業期刊。</p>
+  </div>
+
+  
+
+  <div class="section"><div class="section-title"><span class="section-icon">📚</span>其他值得關注的文獻</div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">⚠️</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>一般醫師職業倦怠與工作壓力對病人安全的影響：突觸去人格化與創傷解離概念的重疊探討</h3>
+          <p class="journal-source">Work (Reading, Mass.)</p>
+          <p>調查顯示一般醫師的解離去人格化（depersonalization）分數與病人安全感知呈顯著負相關，提示臨床醫師解離症狀可能危及醫療安全。</p>
+          <div class="card-footer">
+            <span class="tag">失自我感</span><span class="tag">成人精神醫學</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43225943/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">⚡</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>睡眠剝奪後左側前額葉經顱直流電刺激對急性壓力反應的緩解作用</h3>
+          <p class="journal-source">Brain stimulation</p>
+          <p>單次左側背外側前額葉高定義經顱直流電刺激可減輕睡眠剝奪後急性壓力誘發的皮質醇反應，並初步改善壓力後認知靈活性。</p>
+          <div class="card-footer">
+            <span class="tag">創傷</span><span class="tag">神經生物學</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43223284/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">💊</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>卡鉑拉金過敏反應在混合癌症隊列中的回顧性研究</h3>
+          <p class="journal-source">Japanese journal of clinical oncology</p>
+          <p>卡鉑拉金過敏反應發生率低（2.6%），多在重複暴露後出現，隨後鉑類藥物再投與需個別化評估。</p>
+          <div class="card-footer">
+            <span class="tag">藥物治療</span><span class="tag">住院照護</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43227020/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🦠</span>
+            <span class="utility-high utility-sm">高</span>
+          </div>
+          <h3>HIV 感染者以非核苷類逆轉錄酶抑制劑為基礎的一線治療效果不佳後，第二線抗逆轉錄病毒治療的比較效益與安全性：系統性回顧與網狀元分析</h3>
+          <p class="journal-source">The lancet. HIV</p>
+          <p>多替拉韋（dolutegravir）為第二線抗病毒治療的首選錨定藥物，病毒抑制效果優於蛋白酶抑制劑為基礎之方案。</p>
+          <div class="card-footer">
+            <span class="tag">系統性回顧</span><span class="tag">成人精神醫學</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43223213/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🚌</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>紐約市甲基丁酮藥物治療「輪上服務」患者看法：流動藥物單元的可行性與接受度</h3>
+          <p class="journal-source">Journal of addiction medicine</p>
+          <p>近半數甲基丁酮治療患者願意轉至流動藥物單元，認為更具隱私與便利性，有助提升療程留存率。</p>
+          <div class="card-footer">
+            <span class="tag">藥物治療</span><span class="tag">住院照護</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43222854/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🧬</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>耳黑色素瘤代謝可塑性與治療弱點：綜述</h3>
+          <p class="journal-source">Oncology research</p>
+          <p>耳黑色素瘤呈現代謝可塑性，糖酵解與氧化磷酸化之間適應性切換是耐藥關鍵，為精準代謝治療提供基礎。</p>
+          <div class="card-footer">
+            <span class="tag">生物標記</span><span class="tag">神經生物學</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43225301/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🔬</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>動態非靜態手性：無機納米結構中可重組手性的綜述</h3>
+          <p class="journal-source">Nanoscale</p>
+          <p>無機納米結構的手性可透過機械、磁場、光學等多種刺激可逆重組，但結構轉譯與臨床應用仍有待驗證。</p>
+          <div class="card-footer">
+            <span class="tag">生物標記</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43226021/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🫁</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>慢性阻塞性肺疾病相關肺動脈高壓由麥西坦轉為他達拉非後氣體交換改善：病例報告</h3>
+          <p class="journal-source">Cureus</p>
+          <p>單一病例顯示由內皮素受體拮抗劑轉為磷酸二酯酶-5抑制劑，可在輕度 COPD-PH 患者中改善動力學與動脈氧合。</p>
+          <div class="card-footer">
+            <span class="tag">藥物治療</span><span class="tag">案例報告</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43225899/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">💊</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>良性前列腺增生男性心血管事件後從坦索斯靜轉為 5-α 還原酶抑制劑之心血管結果：傾向分數 TriNetX 研究</h3>
+          <p class="journal-source">The American journal of medicine</p>
+          <p>持續使用坦索斯靜與轉用非那雄胺/度他魯胺相比，心血管複合終點風險較高，但無法因資料限制推論因果關係。</p>
+          <div class="card-footer">
+            <span class="tag">藥物治療</span><span class="tag">成人精神醫學</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43223436/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🧠</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>失真實感與失自我感在醫師職業壓力中的角色：突觸去人格化作為解離症狀的一種表現</h3>
+          <p class="journal-source">Work (Reading, Mass.)</p>
+          <p>去人格化（depersonalization）作為職業倦怠核心維度，與醫師對自身醫療安全行為的信心顯著相關，提醒臨床關注醫護人員解離性症狀。</p>
+          <div class="card-footer">
+            <span class="tag">失自我感</span><span class="tag">失真實感</span><span class="tag">成人精神醫學</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43225943/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🤖</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>開放權重視覺語言模型在日本放射線科專科醫師考試中的推理、圖像輸入與提示語言比較評估</h3>
+          <p class="journal-source">JMIR AI</p>
+          <p>頂尖開放權重視覺語言模型在放射線科圖像題目上的準確率可達新執照放射線醫師水準，顯示 AI 輔助診斷潛力。</p>
+          <div class="card-footer">
+            <span class="tag">評估診斷</span><span class="tag">成人精神醫學</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43227339/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🔌</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>可程式生物可吸收電子：多刺激響應系統用於進階醫療</h3>
+          <p class="journal-source">IEEE reviews in biomedical engineering</p>
+          <p>生物可吸收電子可在完成診斷或治療功能後自然降解，免除第二次手術取出，未來整合閉迴路控制可實現全自動植入式醫療裝置。</p>
+          <div class="card-footer">
+            <span class="tag">生物標記</span><span class="tag">神經生物學</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43227399/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🔬</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>雙帶圓二色性經導模共振與準 BIC 實現感測應用</h3>
+          <p class="journal-source">Applied optics</p>
+          <p>Z 型全介電超表面達成雙頻段圓二色性，靈敏度達 233 nm/RIU，適合極靈敏生物感測。</p>
+          <div class="card-footer">
+            <span class="tag">生物標記</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43227266/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🧪</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>液態金屬大理石作為可造型且壓力敏感的軟性電裝置</h3>
+          <p class="journal-source">Materials horizons</p>
+          <p>液態金屬大理石可保持非平衡幾何形狀，在極低壓力下發生絕緣體到金屬轉變，具軟體電子與可重組物質應用潛力。</p>
+          <div class="card-footer">
+            <span class="tag">生物標記</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43226496/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🧪</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>以天冬醯胺酸供體與 Hanlton 受體構建刺激響應手性超分子組裝體</h3>
+          <p class="journal-source">Soft matter</p>
+          <p>透過切換氫鍵識別模式可調控手性超分子組裝路徑與機械響應，為智慧手性軟材料設計提供新策略。</p>
+          <div class="card-footer">
+            <span class="tag">生物標記</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43226497/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🔬</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>單分子電子發射器中由光子能量程式控制的亞奈米級電子出生位點</h3>
+          <p class="journal-source">Nature communications</p>
+          <p>調控光子能量可於相同局域光場熱點內，逆向切換單分子發射器內電子出生位點，開啟電子出生位點控制新途徑。</p>
+          <div class="card-footer">
+            <span class="tag">生物標記</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43223936/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">💡</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>輕量銀/氧化鋅/氧化鈰/鈀忽阻器中光調控混合纖維切換用於類神經運算</h3>
+          <p class="journal-source">Nanotechnology</p>
+          <p>白光照射可降低忽阻器形成電壓並改善開關特性，在手寫數字辨識達 98.41% 準確率，供類神經運算參考。</p>
+          <div class="card-footer">
+            <span class="tag">生物標記</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43226028/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🩺</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>微等離子體射頻轉為分段式二氧化碳雷射治療痤瘡疤痕患者之治療參數與臨床特徵</h3>
+          <p class="journal-source">Clinical, cosmetic and investigational dermatology</p>
+          <p>約四分之一痤瘡疤痕患者從微等離子體射頻轉用分段式二氧化碳雷射，常在早期並合併次皮下切開，但例行記錄無法說明轉換原因。</p>
+          <div class="card-footer">
+            <span class="tag">藥物治療</span><span class="tag">成人精神醫學</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43225185/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🫁</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>愛滋病患者反复肺囊孢子肺炎同一患者內不同放射線表型：病例報告</h3>
+          <p class="journal-source">Respirology case reports</p>
+          <p>愛滋病患者反覆發作肺囊孢子肺炎可在同一患者內呈現截然不同的影像學表型，提醒臨床勿以單一影像排除診斷。</p>
+          <div class="card-footer">
+            <span class="tag">案例報告</span><span class="tag">成人精神醫學</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43225256/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🖐️</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>親水性鋰鋅銅鐵氧化物薄膜具大型近線性電致應變，適用於人機界面多模態感測</h3>
+          <p class="journal-source">Advanced materials (Deerfield Beach, Fla.)</p>
+          <p>無鉛壓電薄膜在柔性基板上達成 1.03% 電致應變，可用於無偏壓自我供電呼吸監測與觸覺追蹤。</p>
+          <div class="card-footer">
+            <span class="tag">生物標記</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43226657/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🔦</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>以氦離子攝影攝取的微光纖在高度非線性液體中增強埃凡絲克克爾效應，用於全光學開關</h3>
+          <p class="journal-source">Applied optics</p>
+          <p>微光纖浸於非線性液體可大幅提升埃凡絲克克爾非線性，提供緊湊型量子光學開關設計指南。</p>
+          <div class="card-footer">
+            <span class="tag">生物標記</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43227258/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🩸</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>人類血清白蛋白優化的 LENOX：邁向臨床轉譯的一步</h3>
+          <p class="journal-source">Advances in experimental medicine and biology</p>
+          <p>以人類血清白蛋白取代牛源白蛋白，使全氟碳氧載體 LENOX 與多種臨床溶液相容，為臨床應用鋪路。</p>
+          <div class="card-footer">
+            <span class="tag">生物標記</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43226931/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🔬</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>透過動力學與熱力學控制表面氮併入反應選擇性切換</h3>
+          <p class="journal-source">ACS nano</p>
+          <p>退火協議與基底化學可調控表面氮併入路徑選擇性，為原子精確氮摻雜奈米結構提供策略。</p>
+          <div class="card-footer">
+            <span class="tag">生物標記</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43226756/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🧲</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>基於鐵摻雜 In2SSe 單層之穿孔相平面磁各向異性切換：第一性原理研究</h3>
+          <p class="journal-source">RSC advances</p>
+          <p>摻雜與共摻雜可調控雙面半導體單層的磁各向異性，具有自旋電子應用潛力。</p>
+          <div class="card-footer">
+            <span class="tag">生物標記</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43225696/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🔬</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>超分子程式設計單分子電子功能</h3>
+          <p class="journal-source">Angewandte Chemie (International ed. in English)</p>
+          <p>賓客-主體識別可在共同單分子支架中選擇不同電荷傳輸功能，無需共價重新設計即可實現儲存與訊號處理。</p>
+          <div class="card-footer">
+            <span class="tag">生物標記</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43224856/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">💉</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>成人肥胖患者格魯卡樣肽-1 受體激動劑早期停藥的電子健康記錄研究</h3>
+          <p class="journal-source">Journal of managed care &amp; specialty pharmacy</p>
+          <p>近半數肥胖成人於 180 天內停用 GLP-1 受體激動劑，替爾泊肽組停藥風險低於司美格魯肽組。</p>
+          <div class="card-footer">
+            <span class="tag">藥物治療</span><span class="tag">成人精神醫學</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43226293/" target="_blank">PubMed →</a>
+          </div>
+        </div></div>
+
+  
+
+  <div class="keywords-section section"><div class="section-title"><span class="section-icon">🏷️</span>關鍵字</div><div class="keywords"><span class="keyword">解離性身份障礙</span><span class="keyword">創傷</span><span class="keyword">失自我感</span><span class="keyword">失真實感</span><span class="keyword">評估診斷</span><span class="keyword">心理治療</span></div></div>
+
+  <div class="links-banner">
+    <a href="https://www.leepsyclinic.com/" class="link-card" target="_blank">
+      <span class="link-icon">🏥</span>
+      <span class="link-info">
+        <span class="link-name">李政洋身心診所首頁</span>
+        <span class="link-desc">專業身心科醫療服務</span>
+      </span>
+      <span class="link-arrow">→</span>
+    </a>
+    <a href="https://blog.leepsyclinic.com/" class="link-card" target="_blank">
+      <span class="link-icon">📧</span>
+      <span class="link-info">
+        <span class="link-name">訂閱電子報</span>
+        <span class="link-desc">接收最新心理健康資訊</span>
+      </span>
+      <span class="link-arrow">→</span>
+    </a>
+    <a href="https://buymeacoffee.com/CYlee" class="link-card" target="_blank">
+      <span class="link-icon">☕</span>
+      <span class="link-info">
+        <span class="link-name">Buy Me a Coffee</span>
+        <span class="link-desc">支持本計畫持續運作</span>
+      </span>
+      <span class="link-arrow">→</span>
+    </a>
+  </div>
+
+  <footer>
+    <span>資料來源：PubMed · 分析模型：nvidia/nemotron-3.5-super-vl-120b-a12b</span>
+    <span><a href="https://github.com/u8901006/did-brain">GitHub</a></span>
+  </footer>
+</div>
+</body>
+</html>
